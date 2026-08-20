@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Alexandre Pacheco — Game Programmer</title>
+<meta name="description" content="Alexandre Pacheco — Video game programmer from Porto, Portugal. Unity, Unreal Engine 5, C#, C++, Blueprints.">
+<meta property="og:title" content="Alexandre Pacheco — Game Programmer">
+<meta property="og:description" content="Video game programmer from Porto, Portugal. Passionate about pushing the boundaries of interactive experiences and creating immersive gameplay.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a0b0f'/%3E%3Ctext x='50' y='68' font-family='monospace' font-size='54' font-weight='700' fill='%2330e0e8' text-anchor='middle'%3EA_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08090c;
+    --bg-soft:#0c0e13;
+    --card:#101319;
+    --card-border:rgba(255,255,255,0.08);
+    --card-border-hover:rgba(48,224,232,0.35);
+    --text:#f2f4f6;
+    --text-dim:#9aa4af;
+    --text-dimmer:#5f6772;
+    --accent:#30e0e8;
+    --accent-soft:rgba(48,224,232,0.12);
+    --accent-line:rgba(48,224,232,0.35);
+    --font-display:'Inter',system-ui,-apple-system,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',monospace;
+    --maxw:1160px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-display);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+  section{position:relative;}
+
+  ::selection{background:var(--accent);color:#04181a;}
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    color:var(--accent);
+    font-size:0.95rem;
+    font-weight:600;
+  }
+
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:56px;
+  }
+  .section-head h2{
+    font-size:clamp(1.7rem,3vw,2.4rem);
+    font-weight:800;
+    letter-spacing:-0.01em;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+    background:rgba(8,9,12,0.72);
+    backdrop-filter:blur(14px) saturate(140%);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+  }
+  .nav{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:18px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    font-family:var(--font-mono);
+    font-weight:700;
+    font-size:1.05rem;
+    letter-spacing:0.02em;
+  }
+  .logo .cursor{color:var(--accent);}
+  .nav-links{
+    display:flex;
+    gap:34px;
+    font-family:var(--font-mono);
+    font-size:0.9rem;
+    color:var(--text-dim);
+  }
+  .nav-links a{
+    position:relative;
+    padding:4px 0;
+    transition:color 0.2s ease;
+  }
+  .nav-links a::after{
+    content:'';
+    position:absolute;
+    left:0;bottom:-2px;
+    width:0;height:1px;
+    background:var(--accent);
+    transition:width 0.25s ease;
+  }
+  .nav-links a:hover{color:var(--text);}
+  .nav-links a:hover::after{width:100%;}
+
+  .menu-btn{
+    display:none;
+    background:none;border:none;
+    color:var(--text);
+    cursor:pointer;
+    padding:6px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding-top:120px;
+    padding-bottom:80px;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 65%, rgba(20,60,64,0.55), transparent 70%),
+      radial-gradient(ellipse 40% 35% at 75% 20%, rgba(20,40,60,0.25), transparent 70%);
+  }
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:var(--font-mono);
+    font-size:0.82rem;
+    color:var(--accent);
+    background:var(--accent-soft);
+    border:1px solid var(--accent-line);
+    padding:7px 14px;
+    border-radius:999px;
+    margin-bottom:28px;
+  }
+  .badge .dot{
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 0 rgba(48,224,232,0.6);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(48,224,232,0.55);}
+    70%{box-shadow:0 0 0 8px rgba(48,224,232,0);}
+    100%{box-shadow:0 0 0 0 rgba(48,224,232,0);}
+  }
+  .hero h1{
+    font-size:clamp(2.8rem,7.5vw,5.2rem);
+    font-weight:900;
+    letter-spacing:-0.02em;
+    line-height:1.02;
+    max-width:900px;
+  }
+  .hero .role{
+    font-family:var(--font-mono);
+    font-size:clamp(1.2rem,2.6vw,1.6rem);
+    color:var(--accent);
+    font-weight:600;
+    margin-top:18px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .hero .role .arrow{color:var(--text-dim);}
+  .hero .role .cursor{
+    color:var(--text);
+    animation:blink 1.1s step-end infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+  .hero p.lede{
+    color:var(--text-dim);
+    max-width:520px;
+    margin-top:22px;
+    font-size:1.02rem;
+  }
+  .socials{
+    display:flex;
+    gap:14px;
+    margin-top:32px;
+  }
+  .socials a{
+    width:42px;height:42px;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--card-border);
+    border-radius:10px;
+    color:var(--text-dim);
+    transition:all 0.2s ease;
+  }
+  .socials a:hover{
+    color:var(--accent);
+    border-color:var(--accent-line);
+    background:var(--accent-soft);
+    transform:translateY(-2px);
+  }
+  .socials svg{width:19px;height:19px;}
+
+  /* ---------- reveal ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ---------- About ---------- */
+  #about, #skills{padding:120px 0;}
+  #about{background:var(--bg-soft);border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);}
+
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:64px;
+    align-items:start;
+  }
+  .about-grid p{
+    color:var(--text-dim);
+    margin-bottom:18px;
+    font-size:1.02rem;
+  }
+  .about-grid strong{color:var(--text);font-weight:600;}
+
+  .feature-cards{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  .feature-card{
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:14px;
+    padding:22px;
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+    transition:border-color 0.25s ease, transform 0.25s ease;
+  }
+  .feature-card:hover{border-color:var(--card-border-hover);transform:translateY(-3px);}
+  .feature-icon{
+    width:38px;height:38px;
+    min-width:38px;
+    border-radius:9px;
+    background:var(--accent-soft);
+    color:var(--accent);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .feature-icon svg{width:18px;height:18px;}
+  .feature-card h3{font-size:1.02rem;font-weight:700;margin-bottom:4px;}
+  .feature-card p{color:var(--text-dim);font-size:0.9rem;line-height:1.5;}
+
+  /* ---------- Skills ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+  }
+  .skill-col{
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:14px;
+    padding:26px 24px;
+  }
+  .skill-col h3{
+    font-size:1.05rem;
+    font-weight:700;
+    padding-bottom:14px;
+    border-bottom:1px solid var(--card-border);
+    margin-bottom:14px;
+  }
+  .skill-col li{
+    display:flex;
+    align-items:flex-start;
+    gap:9px;
+    color:var(--text-dim);
+    font-size:0.92rem;
+    padding:6px 0;
+  }
+  .skill-col li::before{
+    content:'';
+    width:5px;height:5px;
+    border-radius:50%;
+    background:var(--accent);
+    margin-top:8px;
+    flex-shrink:0;
+  }
+
+  /* ---------- Projects ---------- */
+  #projects{padding:120px 0;}
+  .projects-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .project-card{
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:16px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition:border-color 0.25s ease, transform 0.25s ease;
+  }
+  .project-card:hover{border-color:var(--card-border-hover);transform:translateY(-4px);}
+  .project-thumb{
+    position:relative;
+    aspect-ratio:16/10;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--text-dim);
+  }
+  .thumb-1{background:linear-gradient(135deg,#20242b,#14171c);}
+  .thumb-2{background:linear-gradient(135deg,#2a1216,#150a0c);}
+  .thumb-3{background:linear-gradient(135deg,#171233,#0d0a1c);}
+  .play-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+  }
+  .play-btn{
+    width:52px;height:52px;
+    border-radius:50%;
+    background:var(--accent);
+    color:#04181a;
+    display:flex;align-items:center;justify-content:center;
+    transition:transform 0.2s ease;
+  }
+  .play-btn svg{width:18px;height:18px;margin-left:3px;}
+  .project-card:hover .play-btn{transform:scale(1.08);}
+  .play-wrap span{font-family:var(--font-mono);font-size:0.8rem;color:var(--text-dim);}
+
+  .project-body{padding:24px 24px 26px;}
+  .project-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:14px;
+  }
+  .project-icon{color:var(--accent);}
+  .project-icon svg{width:20px;height:20px;}
+  .project-links{display:flex;gap:12px;color:var(--text-dimmer);}
+  .project-links a{transition:color 0.2s ease;}
+  .project-links a:hover{color:var(--accent);}
+  .project-links svg{width:16px;height:16px;}
+
+  .project-card h3{font-size:1.15rem;font-weight:700;margin-bottom:4px;}
+  .project-dates{
+    font-family:var(--font-mono);
+    color:var(--accent);
+    font-size:0.8rem;
+    margin-bottom:12px;
+    display:block;
+  }
+  .project-desc{color:var(--text-dim);font-size:0.92rem;margin-bottom:14px;}
+  .project-detail{
+    color:var(--text-dimmer);
+    font-size:0.85rem;
+    font-style:italic;
+    margin-bottom:16px;
+  }
+  .tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{
+    font-family:var(--font-mono);
+    font-size:0.75rem;
+    color:var(--accent);
+    border:1px solid var(--accent-line);
+    background:var(--accent-soft);
+    padding:4px 10px;
+    border-radius:6px;
+  }
+
+  /* ---------- Experience ---------- */
+  #experience{padding:120px 0;background:var(--bg-soft);border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);}
+  .timeline{
+    position:relative;
+    padding-left:28px;
+  }
+  .timeline::before{
+    content:'';
+    position:absolute;
+    left:5px;top:6px;bottom:6px;
+    width:1px;
+    background:linear-gradient(var(--card-border),var(--card-border));
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:52px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:'';
+    position:absolute;
+    left:-28px;top:6px;
+    width:11px;height:11px;
+    border-radius:50%;
+    background:var(--bg-soft);
+    border:2px solid var(--accent);
+  }
+  .tl-date{
+    font-family:var(--font-mono);
+    color:var(--accent);
+    font-size:0.85rem;
+    display:block;
+    margin-bottom:8px;
+  }
+  .tl-item h3{font-size:1.2rem;font-weight:700;}
+  .tl-company{color:var(--text-dim);font-size:0.95rem;margin-bottom:14px;display:block;}
+  .tl-item ul{display:flex;flex-direction:column;gap:8px;}
+  .tl-item li{
+    display:flex;
+    gap:10px;
+    color:var(--text-dim);
+    font-size:0.92rem;
+  }
+  .tl-item li::before{
+    content:'';
+    width:5px;height:5px;
+    margin-top:8px;
+    border-radius:50%;
+    background:var(--accent);
+    flex-shrink:0;
+  }
+
+  /* ---------- Contact ---------- */
+  #contact{
+    padding:140px 0;
+    text-align:center;
+  }
+  #contact .eyebrow{display:block;margin-bottom:18px;}
+  #contact h2{
+    font-size:clamp(2rem,5vw,3.2rem);
+    font-weight:900;
+    letter-spacing:-0.01em;
+    max-width:700px;
+    margin:0 auto 20px;
+  }
+  #contact p{
+    color:var(--text-dim);
+    max-width:480px;
+    margin:0 auto 36px;
+  }
+  .cta-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--accent);
+    color:#04181a;
+    font-family:var(--font-mono);
+    font-weight:600;
+    padding:15px 30px;
+    border-radius:10px;
+    font-size:0.95rem;
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .cta-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 30px rgba(48,224,232,0.18);
+  }
+  #contact .socials{justify-content:center;margin-top:40px;}
+
+  footer{
+    border-top:1px solid rgba(255,255,255,0.06);
+    padding:28px 0;
+    text-align:center;
+    color:var(--text-dimmer);
+    font-family:var(--font-mono);
+    font-size:0.8rem;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .about-grid{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:repeat(2,1fr);}
+    .projects-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto;}
+  }
+  @media (max-width:760px){
+    .nav-links{
+      position:fixed;
+      top:64px;left:0;right:0;
+      flex-direction:column;
+      background:rgba(8,9,12,0.98);
+      backdrop-filter:blur(14px);
+      padding:26px 32px 34px;
+      gap:22px;
+      font-size:1rem;
+      border-bottom:1px solid rgba(255,255,255,0.06);
+      transform:translateY(-140%);
+      opacity:0;
+      transition:transform 0.3s ease, opacity 0.3s ease;
+    }
+    .nav-links.open{transform:translateY(0);opacity:1;}
+    .menu-btn{display:block;}
+    .skills-grid{grid-template-columns:1fr;}
+    #about,#skills,#projects,#experience{padding:80px 0;}
+    .hero{padding-top:110px;}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 22px;}
+    .nav{padding:16px 22px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#home" class="logo">A.Pacheco<span class="cursor">_</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">
+      <svg id="menuIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="wrap">
+    <span class="badge"><span class="dot"></span>Available for work</span>
+    <h1>Alexandre<br>Pacheco</h1>
+    <div class="role"><span class="arrow">&gt;</span> Game Programmer<span class="cursor">_</span></div>
+    <p class="lede">Video game programmer from Porto, Portugal. Passionate about pushing the boundaries of interactive experiences and creating immersive gameplay.</p>
+    <div class="socials">
+      <a href="https://github.com/AleksandrosP38" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.43-2.7 5.4-5.27 5.69.42.36.78 1.08.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .31.21.67.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+      </a>
+      <a href="#" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.49 6S0 4.88 0 3.5 1.11 1 2.49 1s2.49 1.12 2.49 2.5ZM.24 8.25h4.5V23h-4.5V8.25ZM8.53 8.25h4.31v2.01h.06c.6-1.13 2.07-2.32 4.26-2.32 4.56 0 5.4 3 5.4 6.9V23h-4.5v-6.62c0-1.58-.03-3.6-2.2-3.6-2.2 0-2.54 1.72-2.54 3.49V23h-4.49V8.25Z"/></svg>
+      </a>
+      <a href="#" target="_blank" rel="noopener" aria-label="Twitter">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 0 0 1.88-2.37 8.6 8.6 0 0 1-2.72 1.04A4.28 4.28 0 0 0 11.5 9.03c0 .34.04.67.11.98A12.14 12.14 0 0 1 2.9 5.15a4.28 4.28 0 0 0 1.32 5.71 4.25 4.25 0 0 1-1.94-.54v.05a4.28 4.28 0 0 0 3.43 4.2 4.3 4.3 0 0 1-1.93.07 4.29 4.29 0 0 0 4 2.98A8.6 8.6 0 0 1 1 19.54a12.1 12.1 0 0 0 6.56 1.92c7.88 0 12.2-6.53 12.2-12.2 0-.19 0-.37-.01-.55A8.7 8.7 0 0 0 22.46 6Z"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow">01.</span><h2>About Me</h2></div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>I'm a <strong>Video Game Programmer</strong> from Porto, Portugal, with a Bachelor's in Video Games and Multimedia Applications from Lusófona University. I specialize in C#, Blueprints, and C++, working across Unity, Unreal Engine, and Godot.</p>
+        <p>I recently completed a Game Developer Internship at <strong>Realdini Studios</strong> and currently work as a Game Tester at <strong>Keywords Studios</strong> (GBTN). I'm passionate about turning ideas into polished, meaningful gameplay — whether that's building systems from scratch, refining player interactions, or supporting a team through technical challenges.</p>
+      </div>
+      <div class="feature-cards reveal">
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <div><h3>Clean Code</h3><p>Focusing on maintainable, performant systems architecture.</p></div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="12" rx="4"/><line x1="7" y1="13" x2="7" y2="13"/><line x1="17" y1="12" x2="17" y2="12"/><circle cx="9" cy="13" r="1.6"/><circle cx="15" cy="13" r="1.6"/></svg></div>
+          <div><h3>Gameplay First</h3><p>Translating design intent into tight, responsive mechanics.</p></div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
+          <div><h3>Systems Engineering</h3><p>Building scalable tools for designers and content creators.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow">02.</span><h2>Skills</h2></div>
+    <div class="skills-grid reveal">
+      <div class="skill-col">
+        <h3>Languages</h3>
+        <ul><li>C#</li><li>C++</li><li>Blueprints (Unreal)</li><li>JavaScript</li><li>HTML/CSS</li></ul>
+      </div>
+      <div class="skill-col">
+        <h3>Engines</h3>
+        <ul><li>Unity</li><li>Unreal Engine 5</li></ul>
+      </div>
+      <div class="skill-col">
+        <h3>Tools</h3>
+        <ul><li>Git</li><li>GitHub</li><li>Visual Studio</li><li>Photoshop</li><li>Illustrator</li><li>Premiere Pro</li></ul>
+      </div>
+      <div class="skill-col">
+        <h3>Focus Areas</h3>
+        <ul><li>Gameplay Programming</li><li>UI Programming</li><li>Character Behaviors</li><li>Game Systems</li><li>Puzzle Programming</li><li>Sound Programming</li><li>Debugging &amp; QA</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow">03.</span><h2>Projects</h2></div>
+    <div class="projects-grid">
+
+      <article class="project-card reveal">
+        <a class="project-thumb thumb-1" href="#" target="_blank" rel="noopener" aria-label="Watch Yin Yang trailer">
+          <div class="play-wrap">
+            <div class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20"/></svg></div>
+            <span>Watch Trailer</span>
+          </div>
+        </a>
+        <div class="project-body">
+          <div class="project-top">
+            <span class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6l2 2h8a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/><circle cx="7" cy="14" r="1.4"/><circle cx="17" cy="9" r="1.4"/><path d="M8.3 13.4 15.7 9.8"/></svg></span>
+            <span class="project-links">
+              <a href="#" target="_blank" rel="noopener" aria-label="GitHub repo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.43-2.7 5.4-5.27 5.69.42.36.78 1.08.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .31.21.67.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
+              <a href="#" target="_blank" rel="noopener" aria-label="Play in browser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a>
+            </span>
+          </div>
+          <h3>Yin Yang</h3>
+          <span class="project-dates">Sep 2023 – Jan 2024</span>
+          <p class="project-desc">A 2D co-op platformer where two players must collaborate to complete levels. One controls the black character (attack) and the other the white character (defense). Features color-based areas, unique abilities per player, and portal-based level transitions.</p>
+          <p class="project-detail">Local multiplayer mechanics, color-based level interactions, portal system for level transitions.</p>
+          <div class="tags">
+            <span class="tag">Unity</span><span class="tag">C#</span><span class="tag">2D Platformer</span><span class="tag">Co-op</span><span class="tag">Gameplay Programmer</span><span class="tag">UI Programmer</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card reveal">
+        <a class="project-thumb thumb-2" href="#" target="_blank" rel="noopener" aria-label="Watch Duality of Insanity trailer">
+          <div class="play-wrap">
+            <div class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20"/></svg></div>
+            <span>Watch Trailer</span>
+          </div>
+        </a>
+        <div class="project-body">
+          <div class="project-top">
+            <span class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6l2 2h8a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/><circle cx="7" cy="14" r="1.4"/><circle cx="17" cy="9" r="1.4"/><path d="M8.3 13.4 15.7 9.8"/></svg></span>
+            <span class="project-links">
+              <a href="#" target="_blank" rel="noopener" aria-label="GitHub repo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.43-2.7 5.4-5.27 5.69.42.36.78 1.08.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .31.21.67.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
+              <a href="#" target="_blank" rel="noopener" aria-label="Play in browser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a>
+            </span>
+          </div>
+          <h3>Duality of Insanity</h3>
+          <span class="project-dates">Jan 2024 – Jul 2024</span>
+          <p class="project-desc">A 3D horror/puzzle game where the player switches between a normal mode and an 'insane' mode. The map and objects dynamically change between modes. Players must leverage both to find clues, access exclusive areas, and solve puzzles — but staying in insane mode too long results in death.</p>
+          <p class="project-detail">UI programming (main menu, pause menu, insanity meter), two puzzle systems (balance puzzle &amp; lever puzzle), full sound design — created, produced, and implemented all audio.</p>
+          <div class="tags">
+            <span class="tag">Unreal Engine</span><span class="tag">Blueprints</span><span class="tag">Horror</span><span class="tag">Puzzle</span><span class="tag">Puzzle Programmer</span><span class="tag">Sound Programmer</span><span class="tag">UI Programmer</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card reveal">
+        <a class="project-thumb thumb-3" href="#" target="_blank" rel="noopener" aria-label="Watch Heads or Death trailer">
+          <div class="play-wrap">
+            <div class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20"/></svg></div>
+            <span>Watch Trailer</span>
+          </div>
+        </a>
+        <div class="project-body">
+          <div class="project-top">
+            <span class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6l2 2h8a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/><circle cx="7" cy="14" r="1.4"/><circle cx="17" cy="9" r="1.4"/><path d="M8.3 13.4 15.7 9.8"/></svg></span>
+            <span class="project-links">
+              <a href="#" target="_blank" rel="noopener" aria-label="GitHub repo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.43-2.7 5.4-5.27 5.69.42.36.78 1.08.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .31.21.67.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
+              <a href="#" target="_blank" rel="noopener" aria-label="Play in browser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a>
+            </span>
+          </div>
+          <h3>Heads or Death</h3>
+          <span class="project-dates">Sep 2024 – Jul 2025</span>
+          <p class="project-desc">A fast-paced 3D shooter where the player must eliminate as many enemies as possible in a short window to score the highest points. Special enemies appear during gameplay — defeating them grants buffs or debuffs based on precision, adding a risk/reward layer.</p>
+          <p class="project-detail">Enemy programming, UI design &amp; programming (menus, health bars, options), all level design, and game design — developed the current game concept and mechanics.</p>
+          <div class="tags">
+            <span class="tag">Unreal Engine</span><span class="tag">Blueprints</span><span class="tag">3D Shooter</span><span class="tag">Level Design</span><span class="tag">Game Design</span><span class="tag">UI Programmer</span><span class="tag">Sound Programmer</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow">04.</span><h2>Experience</h2></div>
+    <div class="timeline reveal">
+
+      <div class="tl-item">
+        <span class="tl-date">Apr 2025 – Jul 2025</span>
+        <h3>Programmer (Internship)</h3>
+        <span class="tl-company">The Indigent Studio</span>
+        <ul>
+          <li>Refactored and optimized gameplay scripts for better clarity and performance.</li>
+          <li>Designed and implemented a level selection menu with star-based progression and lock/unlock logic.</li>
+          <li>Reworked the player control scheme, replacing mouse-based movement with a full WASD keyboard system.</li>
+          <li>Identified and resolved bugs related to movement, character rotation, and camera behavior.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-date">Jan 2026 – Jul 2026</span>
+        <h3>Game Developer Intern</h3>
+        <span class="tl-company">Realdini Studios</span>
+        <ul>
+          <li>Developed core mechanics, UI systems, and level interactions using Unreal Engine (Blueprints &amp; C++).</li>
+          <li>Worked closely with designers and artists to integrate features and maintain consistent gameplay flow.</li>
+          <li>Acted as one of the main technical points of contact for the Project Manager, helping coordinate priorities and unblock the team.</li>
+          <li>Mentored fellow interns through code reviews, debugging, and best-practice guidance.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-date">Jan 2026 – Present</span>
+        <h3>Game Tester (GBTN Program)</h3>
+        <span class="tl-company">Keywords Studios</span>
+        <ul>
+          <li>Tested unreleased and in-development games as part of the Global Beta Test Network (GBTN).</li>
+          <li>Identified, reproduced, and documented gameplay, UI, and usability issues.</li>
+          <li>Followed established QA workflows to ensure consistent and reliable reporting.</li>
+          <li>Provided actionable feedback on balance, UI clarity, and overall player experience.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <span class="eyebrow reveal">05. Contact</span>
+    <h2 class="reveal">Let's build something worth playing.</h2>
+    <p class="reveal">Open to game programming, QA, and video editing opportunities. Reach out and let's talk.</p>
+    <a class="cta-btn reveal" href="mailto:youremail@example.com">Say hello →</a>
+    <div class="socials reveal">
+      <a href="https://github.com/AleksandrosP38" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.43-2.7 5.4-5.27 5.69.42.36.78 1.08.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .31.21.67.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+      </a>
+      <a href="#" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.49 6S0 4.88 0 3.5 1.11 1 2.49 1s2.49 1.12 2.49 2.5ZM.24 8.25h4.5V23h-4.5V8.25ZM8.53 8.25h4.31v2.01h.06c.6-1.13 2.07-2.32 4.26-2.32 4.56 0 5.4 3 5.4 6.9V23h-4.5v-6.62c0-1.58-.03-3.6-2.2-3.6-2.2 0-2.54 1.72-2.54 3.49V23h-4.49V8.25Z"/></svg>
+      </a>
+      <a href="#" target="_blank" rel="noopener" aria-label="Twitter">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 0 0 1.88-2.37 8.6 8.6 0 0 1-2.72 1.04A4.28 4.28 0 0 0 11.5 9.03c0 .34.04.67.11.98A12.14 12.14 0 0 1 2.9 5.15a4.28 4.28 0 0 0 1.32 5.71 4.25 4.25 0 0 1-1.94-.54v.05a4.28 4.28 0 0 0 3.43 4.2 4.3 4.3 0 0 1-1.93.07 4.29 4.29 0 0 0 4 2.98A8.6 8.6 0 0 1 1 19.54a12.1 12.1 0 0 0 6.56 1.92c7.88 0 12.2-6.53 12.2-12.2 0-.19 0-.37-.01-.55A8.7 8.7 0 0 0 22.46 6Z"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Alexandre Pacheco. All rights reserved.</div>
+</footer>
+
+<script>
+  // mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  const menuIcon = document.getElementById('menuIcon');
+  const closeIconPath = '<line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/>';
+  const openIconPath = '<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>';
+  menuBtn.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', isOpen);
+    menuIcon.innerHTML = isOpen ? closeIconPath : openIconPath;
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuIcon.innerHTML = openIconPath;
+  }));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
